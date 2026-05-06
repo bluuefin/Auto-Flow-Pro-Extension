@@ -1,0 +1,36 @@
+{
+    "manifest_version": 3,
+    "name": "Auto Flow Pro",
+    "version": "1.1",
+    "description": "Tự động hóa luồng tải ảnh và tạo video trên Google Flow AI",
+    "permissions": [
+        "storage",
+        "unlimitedStorage",
+        "activeTab",
+        "scripting",
+        "sidePanel",
+        "downloads"
+    ],
+    "host_permissions": [
+        "*://labs.google/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "Mở Auto Flow Pro"
+    },
+    "side_panel": {
+        "default_path": "sidebar.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://labs.google/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}
